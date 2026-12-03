@@ -86,13 +86,13 @@ leave them `nil` to accept the default, or set them with `stt.Bool(true)` /
 | `Diarize` | `*bool` | — | Deepgram-compatible alias for `SpeakerLabels` |
 | `NLTK` | `*bool` | `true` | restore punctuation & capitalization |
 | `Tier` | `*ProcessingTier` | `TierStandard` | `standard` — the only tier currently available |
-| `CustomVocabulary` | `[]string` | `nil` | keyterms, given to the model and matched by sound; add-on, +$0.05/hr |
+| `CustomVocabulary` | `[]string` | `nil` | keyterms, given to the model and matched by sound; add-on, +$0.02/hr |
 | `Summarize` | `bool` | `false` | `result.Summary` (`Text`, `Bullets`); add-on, +$0.02/hr |
 | `AutoChapters` | `bool` | `false` | `result.Chapters`: headline + gist sections covering the whole recording; with `Summarize`: +$0.02/hr once |
-| `FilterProfanity` | `bool` | `false` | strong profanity masked (`s***`); add-on, +$0.01/hr |
+| `FilterProfanity` | `bool` | `false` | strong profanity masked (`s***`); free |
 | `KnownSpeakers` | `[]string` | `nil` | speaker identification, e.g. `[]string{"Agent", "Customer"}`: `result.SpeakerNames` maps each speaker to one of them, or leaves it unnamed (needs `SpeakerLabels`); add-on, +$0.02/hr |
-| `RedactPII` | `bool` | `false` | names, organisations, places, addresses, dates, account / card / phone / SSN / IP numbers replaced by `[PERSON_NAME]`-style labels (or `####` with `RedactPIISub: "hash"`); narrow with `RedactPIIPolicies` (`stt.PIIPolicies`); add-on, +$0.08/hr |
-| `EntityDetection` | `bool` | `false` | `result.Entities`: the same types, typed and timed; add-on, +$0.08/hr |
+| `RedactPII` | `bool` | `false` | names, organisations, places, addresses, dates, account / card / phone / SSN / IP numbers replaced by `[PERSON_NAME]`-style labels (or `####` with `RedactPIISub: "hash"`); narrow with `RedactPIIPolicies` (`stt.PIIPolicies`); add-on, +$0.04/hr |
+| `EntityDetection` | `bool` | `false` | `result.Entities`: the same types, typed and timed; add-on, +$0.04/hr |
 | `Paragraphs` | `bool` | `false` | `result.Paragraphs`, speaker-aware with sentences; free |
 | `Verbatim` | `*bool` | server default | keep (true) or drop (false) fillers and false starts |
 | `Extra` | `map[string]any` | `nil` | any other API option, sent as given |
@@ -108,7 +108,7 @@ transcripts before the automatic purge.
 
 ## Real-time streaming
 
-Real-time transcription over WebSocket, $0.15 per session hour (early access). Audio is PCM16
+Real-time transcription over WebSocket, $0.15 per session hour. Audio is PCM16
 mono 16 kHz; `stt.LoadPCM16(path)` converts any file with ffmpeg.
 
 ```go
@@ -148,10 +148,10 @@ fmt.Println(result.Text)
 
 - `TurnDetection: &stt.TurnDetection{Threshold: &t, MaxSilenceMs: &ms}` tunes when a turn ends;
   `session.EndTurn()` ends one now (push-to-talk).
-- **PII redaction** (+$0.12 per session hour): `RedactPII: true` redacts finals before they reach you
+- **PII redaction** (+$0.06 per session hour): `RedactPII: true` redacts finals before they reach you
   (`RedactPIIPolicies` / `RedactPIISub` as in batch). Partials are not sent while it is on, unless
   `IncludePartials: stt.Bool(true)`, in which case they arrive unredacted.
-- **Voice focus** (+$0.10 per session hour): lock the stream to one enrolled voice, so other people and
+- **Voice focus** (+$0.05 per session hour): lock the stream to one enrolled voice, so other people and
   background voices are left out. Enrol once with `CaptureVoiceprint: true`: the result carries
   `result.Voiceprint` and `result.VoiceprintQuality` (capture again until `"ok"` is true). Then pass
   `Voiceprint: ...` (and optionally `SpeakerPolicy: "strict"`). A `voice_focus` event says whether the
