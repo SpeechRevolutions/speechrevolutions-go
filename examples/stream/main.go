@@ -1,6 +1,6 @@
 // Stream an audio file as if it were live, printing partials and finals as they arrive.
 //
-//	SPEECHREVOLUTIONS_API_KEY=... go run ./examples/stream call.mp3 en
+//	cd examples && SPEECHREVOLUTIONS_API_KEY=stt_... go run ./stream call.mp3 en
 //
 // Leave out the language to have it detected. Needs ffmpeg for anything other than a 16 kHz mono
 // 16-bit WAV. The file streams in real time, as live audio would.
