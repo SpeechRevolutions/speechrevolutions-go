@@ -132,7 +132,7 @@ type StreamOptions struct {
 	Vocabulary []string
 	// TurnDetection tunes when a turn ends.
 	TurnDetection *TurnDetection
-	// RedactPII redacts finals before they reach you (+$0.12 per session hour). Partials are not
+	// RedactPII redacts finals before they reach you (+$0.06 per session hour). Partials are not
 	// sent while it is on, unless IncludePartials is true, in which case they arrive unredacted.
 	RedactPII bool
 	// RedactPIIPolicies narrows the redacted types (see PIIPolicies). Sent only with RedactPII.
@@ -141,7 +141,7 @@ type StreamOptions struct {
 	RedactPIISub string
 	// IncludePartials, when set, asks for (true) or turns off (false) partials.
 	IncludePartials *bool
-	// Voiceprint locks the stream to one enrolled voice (voice focus, +$0.10 per session hour,
+	// Voiceprint locks the stream to one enrolled voice (voice focus, +$0.05 per session hour,
 	// billed only while a voice_focus event says it is active).
 	Voiceprint string
 	// CaptureVoiceprint enrols a voice: the result carries Voiceprint and VoiceprintQuality.

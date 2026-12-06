@@ -73,7 +73,7 @@ type TranscribeOptions struct {
 	// Summarize adds a summary (Transcript.Summary). Add-on, +$0.02 per audio hour.
 	Summarize bool
 	// FilterProfanity masks strong profanity ("s***") in every output format.
-	// Add-on, +$0.01 per audio hour.
+	// Free.
 	FilterProfanity bool
 	// Paragraphs adds speaker-aware paragraphs to the JSON output
 	// (Transcript.Paragraphs). Free.
@@ -89,7 +89,7 @@ type TranscribeOptions struct {
 	KnownSpeakers []string
 	// RedactPII redacts PII in every output format: names, organisations,
 	// places, addresses, dates, account / card / phone / SSN / IP numbers.
-	// Add-on, +$0.08 per audio hour.
+	// Add-on, +$0.04 per audio hour.
 	RedactPII bool
 	// RedactPIIPolicies narrows the redacted types (default all, see
 	// PIIPolicies). Sent only with RedactPII.
@@ -98,7 +98,7 @@ type TranscribeOptions struct {
 	// ("####"). Sent only with RedactPII.
 	RedactPIISub string
 	// EntityDetection adds Transcript.Entities: the same types as RedactPII,
-	// typed and timed. Add-on, +$0.08 per audio hour.
+	// typed and timed. Add-on, +$0.04 per audio hour.
 	EntityDetection bool
 	// Verbatim keeps (true) or drops (false) fillers and false starts. Nil
 	// leaves the server default.

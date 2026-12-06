@@ -41,7 +41,7 @@ func main() {
 	fmt.Println(result.Text())
 
 	for _, u := range result.Utterances {
-		fmt.Printf("Speaker %s: %s\n", u.Speaker, u.Text)
+		fmt.Printf("%s: %s\n", u.Speaker, u.Text)
 	}
 }
 ```
