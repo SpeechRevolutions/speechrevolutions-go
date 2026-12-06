@@ -140,7 +140,8 @@ fmt.Println(result.Text)
 | `transcription.partial` | `Index`, `Text`, `Stable` (`Text[:Stable]` is settled), `AudioS` |
 | `final` | `Index`, `Text`, `Start`, `End`, `PIIStatus` (`"patterns_only"` when redaction fell back to patterns) |
 | `final.revised` | `Index`, `Text`: a better version of an earlier final |
-| `speech.started` / `turn.ended` | `AudioS` / `Index`, `Start`, `End`, `Probability`, `Forced` |
+| `speech.started` / `turn.ended` | `AudioS` / `Index`, `Start`, `End`, `Probability` (a pointer; may be `nil`), `Forced` |
+| `audio.committed` | `Raw["through_ms"]`: audio before this point is safely received (the SDK uses it to trim its replay buffer; you can ignore it) |
 | `language.detected` | `Language`, `Index` |
 | `transcription.done` | `Text` |
 | `voice_focus` | `Active`: the stream is locked to the voiceprint |
