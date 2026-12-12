@@ -59,8 +59,8 @@ type TranscribeOptions struct {
 	NLTK             *bool
 	Tier             *ProcessingTier
 	CustomVocabulary []string
-	// Language pins the spoken language as an ISO 639-1 code from Whisper's
-	// set (e.g. "en", "ru"). Empty (or "auto") keeps automatic language
+	// Language pins the spoken language as an ISO 639-1 code from the supported
+	// list (e.g. "en", "ru"). Empty (or "auto") keeps automatic language
 	// detection. When set, detection is skipped and the whole job is
 	// transcribed in that language; pinning the wrong one makes the model
 	// translate into it (Russian audio pinned to "en" comes back as English).
