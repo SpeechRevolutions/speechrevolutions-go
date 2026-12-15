@@ -1,5 +1,7 @@
 # Speech Revolutions — Go SDK
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/speechrevolutions/speechrevolutions-go.svg)](https://pkg.go.dev/github.com/speechrevolutions/speechrevolutions-go) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) · [Docs](https://docs.speechrevolutions.com)
+
 Official Go client for the [Speech Revolutions](https://www.speechrevolutions.com) speech-to-text API.
 
 ## Install
